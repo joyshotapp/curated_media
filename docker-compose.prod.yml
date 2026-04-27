@@ -1,0 +1,57 @@
+# 生產環境 Docker Compose（本地驗證用）
+# 啟動：docker compose -f docker-compose.prod.yml up --build --remove-orphans
+# 環境變數：複製 ops/env/.env.template 為 .env 並填入實際值
+
+services:
+
+  api:
+    build:
+      context: ./app/api
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    env_file: .env.local
+    environment:
+      NODE_ENV: production
+      PORT: "8787"
+      API_PUBLIC_URL: ${API_PUBLIC_URL:-http://localhost:8787}
+      DATABASE_URL: postgresql://stevechen:TtK9kiWOPZS8o1GwlRquz7EBQDVH2sfv@host.docker.internal:54329/curated_media
+      UPLOADS_DIR: /app/uploads
+    ports:
+      - "8787:8787"
+    volumes:
+      - curated_media_uploads:/app/uploads
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8787/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+
+  web:
+    build:
+      context: ./app/web
+      dockerfile: Dockerfile
+      args:
+        API_ORIGIN: http://api:8787
+    restart: unless-stopped
+    env_file: .env.local
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      HOSTNAME: 0.0.0.0
+      API_ORIGIN: http://api:8787
+      ADMIN_API_KEY: ${ADMIN_API_KEY}
+    ports:
+      - "3000:3000"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/api/ping"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+volumes:
+  curated_media_uploads:

@@ -1,0 +1,25 @@
+{
+  "name": "T08_Resend_Delivery_Workflow",
+  "meta": {
+    "taskId": "T08",
+    "version": "v1",
+    "goal": "Resend API 發送測試電子報",
+    "runtime": "local-or-cloud"
+  },
+  "nodes": [
+    { "name": "ManualTrigger", "type": "n8n-nodes-base.manualTrigger", "parameters": {} },
+    { "name": "LoadReadyNewsletters", "type": "n8n-nodes-base.supabase", "parameters": { "operation": "select", "table": "newsletters" } },
+    { "name": "CheckReviewPass", "type": "n8n-nodes-base.if", "parameters": { "conditions": { "string": [{ "value1": "={{$json.gate_result}}", "operation": "equal", "value2": "pass" }] } } },
+    { "name": "SendByResend", "type": "n8n-nodes-base.resend", "parameters": { "resource": "email", "operation": "send", "toList": "={{$json.test_recipients || ['test1@example.com','test2@example.com','test3@example.com']}}" } },
+    { "name": "MockSendFallback", "type": "n8n-nodes-base.function", "parameters": { "functionCode": "if (($env.USE_MOCK_SERVICES || 'true') === 'true') { return [{json:{status:'sent', provider_message_id:'mock-msg-001', response_payload:{mock:true}}}]; } return items;" } },
+    { "name": "WriteDeliveryLogs", "type": "n8n-nodes-base.supabase", "parameters": { "operation": "insert", "table": "delivery_logs" } }
+  ],
+  "connections": {},
+  "pinData": {
+    "acceptanceCriteria": [
+      "僅 gate_result=pass 可發送",
+      "支援 3 個測試信箱",
+      "發送結果可寫入 delivery_logs"
+    ]
+  }
+}

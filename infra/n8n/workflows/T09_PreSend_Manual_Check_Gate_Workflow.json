@@ -1,0 +1,23 @@
+{
+  "name": "T09_PreSend_Manual_Check_Gate_Workflow",
+  "meta": {
+    "taskId": "T09",
+    "version": "v1",
+    "goal": "發送前必填人工核查清單"
+  },
+  "nodes": [
+    { "name": "WorkflowTrigger", "type": "n8n-nodes-base.executeWorkflowTrigger", "parameters": {} },
+    { "name": "ApprovalFormWebhook", "type": "n8n-nodes-base.webhook", "parameters": { "path": "manual-pre-send-check" } },
+    { "name": "ValidateChecklist", "type": "n8n-nodes-base.function", "parameters": { "functionCode": "const c = $json.checklist || {}; const allPassed = ['numbers_checked','quotes_checked','dates_checked','urls_checked','review_flags_closed'].every(k => c[k] === true); return [{json:{...$json, all_passed: allPassed}}];" } },
+    { "name": "PersistManualCheck", "type": "n8n-nodes-base.supabase", "parameters": { "operation": "insert", "table": "manual_send_checks" } },
+    { "name": "IfPassed", "type": "n8n-nodes-base.if", "parameters": { "conditions": { "boolean": [{ "value1": "={{$json.all_passed}}", "value2": true }] } } }
+  ],
+  "connections": {},
+  "pinData": {
+    "acceptanceCriteria": [
+      "每次發送前有核查紀錄",
+      "all_passed=false 時不得發送",
+      "可追蹤 checker_name 與 notes"
+    ]
+  }
+}

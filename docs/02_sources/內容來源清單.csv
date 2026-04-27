@@ -1,0 +1,26 @@
+ID,來源名稱,來源名稱_英文,管道類型,地區,語言,內容類型,主題標籤,監控層級,關聯虛擬編輯,接入方式_RSS網址,更新頻率,付費牆,可用性分類,啟用狀態,驗證結果,備註
+S001,iThome,iThome,RSS,台灣,繁體中文,"即時新聞,深度報導","AI,半導體,軟體,製造業,雲端",1（每日）,"01,02",https://www.ithome.com.tw/rss,每日多次,免費,A,啟用,✅ 已驗證,全文可抓，繁中台灣IT科技媒體
+S002,Digitimes 英文版,Digitimes,RSS,台灣,英文,"即時新聞,供應鏈分析","半導體,供應鏈,製造業,台灣科技業",1（每日）,"01,03,13",https://www.digitimes.com/rss/daily.xml,每日,免費（英文版）,A,啟用,✅ 已驗證（有輕微XML編碼錯誤）,全球供應鏈報導權威；設置parsing容錯機制
+S003,NHK News（日本國內新聞）,NHK,RSS,日本,日文,"即時新聞,政策報導","日本經濟,能源,製造業,半導體,政策",1（每日）,"05,03",https://www3.nhk.or.jp/rss/news/cat0.xml,每日多次,免費,A,啟用,✅ 已驗證（7筆item）,原NHK World英文RSS為404；改用NHK官方日文RSS
+S004,南華早報,South China Morning Post (SCMP),RSS,香港,英文,"即時新聞,深度報導,評論","亞太地緣政治,中國經濟,科技,資本市場,製造業",1（每日）,"06,07,08","https://www.scmp.com/rss/11/feed|https://www.scmp.com/rss/92/feed",即時,部分免費,A,啟用,✅ 已驗證,RSS description含完整全文；使用商業(11)+科技(92)兩個feed
+S005,Channel NewsAsia,Channel NewsAsia (CNA),RSS,新加坡,英文,"即時新聞,商業分析","亞太商業,東南亞政策,科技,供應鏈",1（每日）,"08,09","https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=6936|https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=10416",即時,免費,A,啟用,✅ 已驗證,新加坡官方媒體；訂閱商業(6936)+科技(10416)兩個feed
+S006,海峽時報,The Straits Times,RSS,新加坡,英文,"即時新聞,深度報導","亞太商業,新加坡政策,科技,製造業",1（每日）,08,https://www.straitstimes.com/news/business/rss.xml,即時,部分免費,A,啟用,✅ 已驗證（33筆item）,虛擬編輯08的風格原型媒體；可直接接入
+S007,韓國時報,The Korea Times,RSS,韓國,英文,即時新聞,"韓國財閥,半導體,新創,AI",1（每日）,"10,11",https://feed.koreatimes.co.kr/k/allnews.xml,每日,免費,A,啟用,✅ 已驗證,RSS CDATA全文；涵蓋三星/SK Hynix等韓國科技業
+S008,路透社,Reuters,RSS,國際,英文,即時新聞,"全球市場,供應鏈,科技,製造業,地緣政治",1（每日）,"13,14,05","https://feeds.reuters.com/reuters/businessNews|https://feeds.reuters.com/reuters/technologyNews|https://feeds.reuters.com/reuters/AsianNews",即時,免費,A,評估中,⚠️ DNS解析失敗（當前環境）,curl顯示Could not resolve host feeds.reuters.com；部署環境需再驗證
+S009,MIT科技評論,MIT Technology Review,RSS,美國,英文,"深度分析,研究報告轉譯","AI,半導體,能源,生物科技,製造自動化",2（每週）,"09,12,14",https://www.technologyreview.com/feed/,每日（長文為主）,免費（RSS含全文）,A,啟用,✅ 已驗證,content:encoded含完整全文；過濾sponsored content（category=sponsored）
+S010,WIRED,WIRED,RSS,美國,英文,"深度報導,科技文化","AI,科技趨勢,資安,創業,數位文化",2（每週）,"02,14",https://www.wired.com/feed/rss,每日,部分免費,A,啟用,✅ 已驗證,含完整摘要；部分長文需訂閱但大量新聞稿免費
+S011,TechCrunch,TechCrunch,RSS,美國,英文,"即時新聞,新創報導","AI,新創,半導體,投資,科技產業",2（每週）,"11,14",https://techcrunch.com/feed/,每日多次,免費,A,啟用,✅ 已驗證（20筆item）,矽谷新創生態系標準來源；可直接接入
+S012,日經亞洲,Nikkei Asia,RSS,日本,英文,"深度分析,財經報導","日本製造,亞太商業,半導體",2（每週）,03,https://asia.nikkei.com/rss/feed/nar,每日,需訂閱（RSS僅標題）,B,啟用,✅ 已驗證（僅標題）,RSS可取標題；日本製造/能源報導風格參考；不進入管道
+S013,金融時報,Financial Times,RSS,英國,英文,"深度分析,財經評論","全球金融,製造業,科技,政策",3（主題觸發）,13,https://www.ft.com/rss/home,每日,需訂閱（RSS僅標題+短摘）,B,啟用,✅ 已驗證（僅標題）,FT精準量化寫作風格為13號編輯風格模板；不進入管道
+S014,經濟學人,The Economist,無RSS,英國,英文,深度分析,"全球政治經濟,科技,製造業政策",3（主題觸發）,12,（無可用RSS）,每週,需訂閱,B,評估中,❌ 無可用RSS,Economist論點架構為12號編輯核心風格參考；需Apify爬蟲抓取標題
+S015,彭博商業週刊,Bloomberg Businessweek,無RSS,美國,英文,"深度報導,數據分析","金融市場,製造業,科技巨頭",3（主題觸發）,14,（無免費RSS）,每週,需訂閱,B,評估中,❌ 無免費RSS,Bloomberg數據敘事風格為14號編輯風格原型；需Apify或Feedly API
+S016,哈佛商業評論,Harvard Business Review,RSS（已失效）,美國,英文,"管理學分析,深度報導","管理策略,數位轉型,AI應用",3（主題觸發）,09,https://hbr.org/feed,每週,需訂閱,B,暫緩,❌ RSS 404,HBR管理學框架應用為09號編輯風格參考；RSS已失效，需改用Feedly API
+S017,天下雜誌,CommonWealth Magazine,無RSS（可抓）,台灣,繁體中文,深度報導,"台灣產業,AI應用,製造轉型",3（主題觸發）,01,https://www.cw.com.tw/（需Apify）,每月（深度文），需訂閱,B,評估中,⚠️ 未測試RSS,01號虛擬編輯風格藍本；訂閱後可取全文；需Apify爬蟲抓取標題+摘要
+S018,商業週刊,Business Weekly,無RSS（可抓）,台灣,繁體中文,深度報導,"台灣科技業,製造業,創業",3（主題觸發）,02,https://www.businessweekly.com.tw/（需Apify）,每週,需訂閱,B,評估中,⚠️ 未測試RSS,02號虛擬編輯風格藍本；需Apify爬蟲抓取標題+摘要
+S019,日本経済新聞（日文版）,Nikkei Shimbun,RSS（需訂閱）,日本,日文,"即時新聞,深度分析","日本製造,財閥,半導體,能源政策",3（主題觸發）,03,https://www.nikkei.com/rss/（需訂閱）,每日,需訂閱,B,評估中,⚠️ 日文版付費,Nikkei嚴謹數據型寫作是03號編輯主要風格參考；可考慮NHK World英文版替代
+S020,麥肯錫季刊,McKinsey Quarterly,無RSS,美國,英文,"管理顧問分析,研究報告","AI轉型,製造業策略,數位化",3（主題觸發）,09,https://www.mckinsey.com/insights（需Apify）,不定期,部分免費,B,暫緩,❌ RSS無法存取,McKinsey產業分析框架供風格參考；PDF報告可手動下載
+S021,SEMI國際半導體產業協會,SEMI,PDF下載,美國（全球）,英文,"產業數據,研究報告","半導體,製造設備,供應鏈數據",3（主題觸發）,"04,01",https://www.semi.org/en/resources,不定期,部分免費,C,評估中,⚠️ 需手動下載,全球最重要半導體產業數據；主要報告CHIPS Report需手動下載；n8n定期觸發爬取更新頁面
+S022,工研院 ITRI,Industrial Technology Research Institute,PDF下載,台灣,"繁中,英文","技術預測,研究報告","AI製造,智慧機械,能源,台灣技術",3（主題觸發）,"04,01",https://www.itri.org.tw/english/news/rss（待驗證）,不定期,部分免費,C,評估中,⚠️ RSS未驗證,台灣工研院年度報告；政府委託研究；RSS可能可用（需測試）
+S023,資策會 MIC,Market Intelligence & Consulting Institute,PDF下載/Apify,台灣,繁體中文,"市場數據,研究報告","台灣ICT市場,AI應用,數位轉型",3（主題觸發）,"01,09",https://mic.iii.org.tw/（需Apify）,不定期,部分免費,C,評估中,⚠️ 需Apify爬蟲,台灣市場數據權威；部分報告摘要免費公開；需Apify爬取摘要頁
+S024,新加坡經濟發展局,Singapore EDB,PDF下載,新加坡,英文,"政策白皮書,產業報告","製造業投資,供應鏈,先進製造",3（主題觸發）,"08,09",https://www.edb.gov.sg/en/insights.html,不定期,免費,C,評估中,⚠️ 需手動下載,新加坡製造業政策報告；官方政策白皮書；亞太製造業比較分析
+S025,韓國貿易投資振興公社,KOTRA,PDF下載/Apify,韓國,"英文,韓文","產業情報,市場報告","韓國製造業,出口,半導體供應鏈",3（主題觸發）,"10,11",https://news.kotra.or.kr,不定期,免費（報告）,C,評估中,⚠️ 需Apify,韓國官方產業情報；英文版報告可下載；涵蓋三星/SK Hynix生態系分析

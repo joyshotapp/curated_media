@@ -1,0 +1,41 @@
+{
+  "startedAt": "2026-04-26T11:43:38.492Z",
+  "finishedAt": "2026-04-26T11:43:38.674Z",
+  "total": 200,
+  "failed": 0,
+  "passRate": 1,
+  "p95Ms": 33.78,
+  "byCase": {
+    "api_health": {
+      "total": 34,
+      "failed": 0,
+      "p95Ms": 12.3
+    },
+    "api_profile": {
+      "total": 33,
+      "failed": 0,
+      "p95Ms": 16.11
+    },
+    "web_newsletters": {
+      "total": 33,
+      "failed": 0,
+      "p95Ms": 70.95
+    },
+    "web_ping": {
+      "total": 34,
+      "failed": 0,
+      "p95Ms": 38.26
+    },
+    "api_articles": {
+      "total": 33,
+      "failed": 0,
+      "p95Ms": 22.91
+    },
+    "api_not_found": {
+      "total": 33,
+      "failed": 0,
+      "p95Ms": 1.87
+    }
+  },
+  "sampleErrors": []
+}

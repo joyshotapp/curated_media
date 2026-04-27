@@ -1,0 +1,29 @@
+{
+  "name": "T07A_PreGeneration_Proposal_Approval_Workflow",
+  "meta": {
+    "taskId": "T07A",
+    "version": "v1",
+    "goal": "生成前提案與人工審批",
+    "runtime": "local-or-cloud"
+  },
+  "nodes": [
+    { "name": "ManualTrigger", "type": "n8n-nodes-base.manualTrigger", "parameters": {} },
+    { "name": "LoadCandidateArticles", "type": "n8n-nodes-base.supabase", "parameters": { "operation": "select", "table": "articles", "limit": 5 } },
+    { "name": "BuildProposalWithLLM", "type": "n8n-nodes-base.httpRequest", "parameters": { "method": "POST", "url": "={{$env.ANTHROPIC_ENDPOINT}}" } },
+    { "name": "SupportCheckLLM", "type": "n8n-nodes-base.httpRequest", "parameters": { "method": "POST", "url": "={{$env.OPENAI_CHAT_ENDPOINT}}", "options": { "timeout": 20000 } } },
+    { "name": "MockAutoApproval", "type": "n8n-nodes-base.function", "parameters": { "functionCode": "if (($env.USE_MOCK_SERVICES || 'true') === 'true') { return [{json:{approval_status:'approved', approved_by:'mock.approver', approved_at:new Date().toISOString()}}]; } return items;" } },
+    { "name": "WriteProposal", "type": "n8n-nodes-base.supabase", "parameters": { "operation": "insert", "table": "content_proposals" } },
+    { "name": "NotifyApprover", "type": "n8n-nodes-base.resend", "parameters": { "resource": "email", "operation": "send" } },
+    { "name": "ApprovalWebhook", "type": "n8n-nodes-base.webhook", "parameters": { "path": "proposal-approval" } },
+    { "name": "PersistApproval", "type": "n8n-nodes-base.supabase", "parameters": { "operation": "update", "table": "content_proposals" } },
+    { "name": "IfApproved", "type": "n8n-nodes-base.if", "parameters": { "conditions": { "string": [{ "value1": "={{$json.approval_status}}", "operation": "equal", "value2": "approved" }] } } }
+  ],
+  "connections": {},
+  "pinData": {
+    "acceptanceCriteria": [
+      "每次生成前建立 proposal_id",
+      "人工批准前不得進入生成",
+      "審批結果可追溯（approved_by/approved_at）"
+    ]
+  }
+}

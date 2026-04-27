@@ -1,0 +1,27 @@
+{
+  "name": "T07_PostGeneration_CrossReview_Workflow",
+  "meta": {
+    "taskId": "T07",
+    "version": "v1",
+    "goal": "生成後多模型交叉審核",
+    "runtime": "local-or-cloud"
+  },
+  "nodes": [
+    { "name": "WorkflowTrigger", "type": "n8n-nodes-base.executeWorkflowTrigger", "parameters": {} },
+    { "name": "LoadNewsletterAndSources", "type": "n8n-nodes-base.supabase", "parameters": { "operation": "select", "table": "newsletters" } },
+    { "name": "FactReviewGPT", "type": "n8n-nodes-base.httpRequest", "parameters": { "method": "POST", "url": "={{$env.OPENAI_CHAT_ENDPOINT}}", "options": { "timeout": 20000 } } },
+    { "name": "CitationReviewGemini", "type": "n8n-nodes-base.httpRequest", "parameters": { "method": "POST", "url": "={{$env.GEMINI_ENDPOINT}}", "options": { "timeout": 20000 } } },
+    { "name": "MockReviewFallback", "type": "n8n-nodes-base.function", "parameters": { "functionCode": "if (($env.USE_MOCK_SERVICES || 'true') === 'true') { return [{json:{numeric_mismatch_count:0, unsupported_claims_count:0, citation_missing_count:0}}]; } return items;" } },
+    { "name": "MergeReviewSignals", "type": "n8n-nodes-base.function", "parameters": { "functionCode": "const m = $json; const fail = (m.numeric_mismatch_count||0) > 0 || (m.unsupported_claims_count||0) > 0 || (m.citation_missing_count||0) > 0; return [{json:{...m, gate_result: fail ? 'fail' : 'pass'}}];" } },
+    { "name": "StoreReview", "type": "n8n-nodes-base.supabase", "parameters": { "operation": "insert", "table": "newsletter_reviews" } }
+  ],
+  "connections": {},
+  "pinData": {
+    "acceptanceCriteria": [
+      "可標記數字失配",
+      "可標記推論超界",
+      "可標記引用缺失",
+      "產生 gate_result pass/fail"
+    ]
+  }
+}

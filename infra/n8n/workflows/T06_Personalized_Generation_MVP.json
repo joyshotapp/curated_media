@@ -1,0 +1,26 @@
+{
+  "name": "T06_Personalized_Generation_MVP",
+  "meta": {
+    "taskId": "T06",
+    "version": "v1",
+    "goal": "單一用戶 800-1200 字個人化生成",
+    "runtime": "local-or-cloud"
+  },
+  "nodes": [
+    { "name": "ManualTrigger", "type": "n8n-nodes-base.manualTrigger", "parameters": {} },
+    { "name": "LoadUserProfile", "type": "n8n-nodes-base.supabase", "parameters": { "operation": "select", "table": "users", "limit": 1 } },
+    { "name": "LoadCandidateArticles", "type": "n8n-nodes-base.supabase", "parameters": { "operation": "select", "table": "articles", "filters": "importance_score=gte.6", "limit": 5 } },
+    { "name": "BuildPrompt", "type": "n8n-nodes-base.function", "parameters": { "functionCode": "return [{json:{prompt:`請依使用者資料與原始資料生成 800-1200 字，必須附來源 URL\\n使用者:${JSON.stringify($json.user||{})}\\n來源:${JSON.stringify($json.articles||[])}`}}];" } },
+    { "name": "GenerateByLLM", "type": "n8n-nodes-base.httpRequest", "parameters": { "method": "POST", "url": "={{$env.ANTHROPIC_ENDPOINT}}", "sendBody": true, "options": { "timeout": 20000 } } },
+    { "name": "MockFallbackContent", "type": "n8n-nodes-base.function", "parameters": { "functionCode": "if (($env.USE_MOCK_SERVICES || 'true') === 'true') { return [{json:{content:'[MOCK] 本文為本機測試內容，長度約 900 字，含來源 URL。', generated_at:new Date().toISOString()}}]; } return items;" } },
+    { "name": "PersistNewsletterDraft", "type": "n8n-nodes-base.supabase", "parameters": { "operation": "insert", "table": "newsletters" } }
+  ],
+  "connections": {},
+  "pinData": {
+    "acceptanceCriteria": [
+      "輸出字數 800-1200",
+      "輸出含來源 URL 區塊",
+      "至少可對單一 user 生成草稿"
+    ]
+  }
+}

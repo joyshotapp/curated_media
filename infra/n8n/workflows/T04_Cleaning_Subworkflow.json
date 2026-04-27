@@ -1,0 +1,25 @@
+{
+  "name": "T04_Cleaning_Subworkflow",
+  "meta": {
+    "taskId": "T04",
+    "version": "v1",
+    "goal": "去雜訊、語言偵測、去重、短文過濾"
+  },
+  "nodes": [
+    { "name": "WorkflowTrigger", "type": "n8n-nodes-base.executeWorkflowTrigger", "parameters": {} },
+    { "name": "StripNoise", "type": "n8n-nodes-base.function", "parameters": { "functionCode": "const t = ($json.full_text || '').replace(/<[^>]+>/g,' ').replace(/\\s+/g,' ').trim(); return [{json:{...$json, cleaned_text:t}}];" } },
+    { "name": "DetectLanguage", "type": "n8n-nodes-base.function", "parameters": { "functionCode": "const t = $json.cleaned_text || ''; const hasCJK = /[\\u4e00-\\u9fff]/.test(t); return [{json:{...$json, language: hasCJK ? 'zh-TW' : 'en'}}];" } },
+    { "name": "FilterShortText", "type": "n8n-nodes-base.if", "parameters": { "conditions": { "number": [{ "value1": "={{($json.cleaned_text || '').length}}", "operation": "largerEqual", "value2": 200 }] } } },
+    { "name": "BuildDedupKey", "type": "n8n-nodes-base.function", "parameters": { "functionCode": "const key = (($json.title||'').toLowerCase().replace(/[^a-z0-9\\u4e00-\\u9fff]/g,'')).slice(0,80); return [{json:{...$json, dedup_key:key}}];" } },
+    { "name": "CheckDuplicate", "type": "n8n-nodes-base.supabase", "parameters": { "operation": "select", "table": "articles", "filters": "title=ilike.{{$json.title}}" } },
+    { "name": "MergeCleaned", "type": "n8n-nodes-base.merge", "parameters": { "mode": "append" } }
+  ],
+  "connections": {},
+  "pinData": {
+    "acceptanceCriteria": [
+      "短文(<200字)被過濾",
+      "保留 language 欄位",
+      "產生 dedup_key 以支援重複率下降"
+    ]
+  }
+}

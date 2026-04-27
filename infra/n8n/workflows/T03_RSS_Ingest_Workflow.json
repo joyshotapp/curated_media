@@ -1,0 +1,28 @@
+{
+  "name": "T03_RSS_Ingest_Workflow",
+  "meta": {
+    "taskId": "T03",
+    "version": "v1",
+    "goal": "抓取 A 類來源至少 5 個來源並入庫",
+    "runtime": "local-or-cloud"
+  },
+  "nodes": [
+    { "name": "Cron", "type": "n8n-nodes-base.cron", "parameters": { "rule": "everyHour" } },
+    { "name": "LoadEnabledASources", "type": "n8n-nodes-base.supabase", "parameters": { "operation": "select", "table": "sources", "filters": "category=eq.A,status=eq.enabled" } },
+    { "name": "SplitSources", "type": "n8n-nodes-base.splitInBatches", "parameters": { "batchSize": 1 } },
+    { "name": "FetchRSS", "type": "n8n-nodes-base.httpRequest", "parameters": { "url": "={{$json.rss_url}}", "options": { "timeout": 20000 } } },
+    { "name": "FetchFailFallback", "type": "n8n-nodes-base.function", "parameters": { "functionCode": "if (!$json || !$json.body) { return [{json:{status:'failed', error_message:'rss fetch failed', source_code:$item(0).$node['SplitSources'].json.code}}]; } return items;" } },
+    { "name": "ParseItems", "type": "n8n-nodes-base.xml", "parameters": {} },
+    { "name": "MapArticleDraft", "type": "n8n-nodes-base.function", "parameters": { "functionCode": "return items.map(i => ({ json: { title: i.json.item?.title, url: i.json.item?.link, source: $item(0).$node['SplitSources'].json.name, full_text: i.json.item?.description || '', published_at: i.json.item?.pubDate, trust_level: 'high' } }));" } },
+    { "name": "InsertArticles", "type": "n8n-nodes-base.supabase", "parameters": { "operation": "upsert", "table": "articles", "conflictColumns": "url" } },
+    { "name": "LogIngestRun", "type": "n8n-nodes-base.supabase", "parameters": { "operation": "insert", "table": "ingest_runs" } }
+  ],
+  "connections": {},
+  "pinData": {
+    "acceptanceCriteria": [
+      "來源篩選 category=A 且 status=enabled",
+      "至少 5 個來源可被迭代抓取",
+      "入庫使用 url 去重 upsert"
+    ]
+  }
+}

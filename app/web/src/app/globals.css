@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --navy: #1B3A5C;
+    --amber: #E85D04;
+    --bg: #F8F9FA;
+    --text: #1A1A2E;
+  }
+
+  * {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+  }
+
+  ::selection {
+    background: #E85D04;
+    color: white;
+  }
+}
+
+@layer components {
+  .editorial-rule {
+    @apply border-t-2 border-editorial-text;
+  }
+
+  .topic-tag {
+    @apply inline-block text-xs font-bold tracking-editorial uppercase px-2 py-0.5;
+  }
+
+  .topic-tag-tech    { @apply bg-blue-600 text-white; }
+  .topic-tag-finance { @apply bg-green-700 text-white; }
+  .topic-tag-policy  { @apply bg-purple-700 text-white; }
+  .topic-tag-supply  { @apply bg-orange-600 text-white; }
+  .topic-tag-default { @apply bg-[#1B3A5C] text-white; }
+  .topic-tag-amber   { @apply bg-[#E85D04] text-white; }
+
+  .reading-progress {
+    @apply fixed top-0 left-0 h-1 bg-[#E85D04] transition-all duration-100 ease-out z-50;
+  }
+
+  .grid-bg {
+    background-image: linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+}
+
+@layer utilities {
+  .text-editorial { letter-spacing: 0.08em; }
+  .text-wide      { letter-spacing: 0.12em; }
+  .aspect-video-wide { aspect-ratio: 16/7; }
+}

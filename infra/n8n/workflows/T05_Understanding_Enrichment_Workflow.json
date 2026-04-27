@@ -1,0 +1,24 @@
+{
+  "name": "T05_Understanding_Enrichment_Workflow",
+  "meta": {
+    "taskId": "T05",
+    "version": "v1",
+    "goal": "主題/實體/重要性/摘要 寫回 articles"
+  },
+  "nodes": [
+    { "name": "ManualTrigger", "type": "n8n-nodes-base.manualTrigger", "parameters": {} },
+    { "name": "LoadUnenrichedArticles", "type": "n8n-nodes-base.supabase", "parameters": { "operation": "select", "table": "articles", "filters": "summary=is.null" } },
+    { "name": "LLMTagging", "type": "n8n-nodes-base.httpRequest", "parameters": { "method": "POST", "url": "={{$env.OPENAI_CHAT_ENDPOINT}}", "sendBody": true } },
+    { "name": "NormalizeJson", "type": "n8n-nodes-base.function", "parameters": { "functionCode": "const r = $json.result || {}; return [{json:{ id:$json.id, topics:r.topics||[], entities:r.entities||[], importance_score:r.importance_score||5, summary:r.summary||'' }}];" } },
+    { "name": "UpdateArticles", "type": "n8n-nodes-base.supabase", "parameters": { "operation": "update", "table": "articles", "matchType": "id" } }
+  ],
+  "connections": {},
+  "pinData": {
+    "acceptanceCriteria": [
+      "每篇文章都有 topics",
+      "每篇文章都有 entities",
+      "importance_score 介於 1-10",
+      "summary 不超過 100 字"
+    ]
+  }
+}

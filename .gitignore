@@ -1,0 +1,26 @@
+# Secrets and environment files
+.env
+.env.*
+!.env.example
+!.env.template
+
+# Common key and secret files
+*key*.txt
+*apikey*.txt
+*api_key*.txt
+secrets/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/*.code-workspace
+
+# Python
+__pycache__/
+*.pyc
+
+# Node
+node_modules/
+.next/
+dist/
+build/

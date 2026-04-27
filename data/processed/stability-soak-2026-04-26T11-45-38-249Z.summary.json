@@ -1,0 +1,27 @@
+{
+  "startedAt": "2026-04-26T11:45:38.249Z",
+  "finishedAt": "2026-04-26T11:47:18.396Z",
+  "totalRounds": 6,
+  "failRounds": 0,
+  "byCase": {
+    "api_health": {
+      "p95Ms": 31.68,
+      "maxMs": 31.68
+    },
+    "web_ping": {
+      "p95Ms": 8.44,
+      "maxMs": 8.44
+    },
+    "api_articles": {
+      "p95Ms": 15.7,
+      "maxMs": 15.7
+    },
+    "web_newsletters": {
+      "p95Ms": 16.24,
+      "maxMs": 16.24
+    }
+  },
+  "worstP95Ms": 31.68,
+  "ndjsonPath": "data/processed/stability-soak-2026-04-26T11-45-38-249Z.ndjson",
+  "sampleFailures": []
+}
